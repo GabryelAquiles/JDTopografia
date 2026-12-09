@@ -143,6 +143,10 @@ section{padding-block:var(--s-sec);position:relative}
 .carimbo dd{margin:0;font-weight:700;color:var(--ouro-claro);line-height:1.3}
 @media (min-width:64.0625rem){.hero-texto{grid-column:1/8}.hero .prancha{grid-column:8/-1}}
 
+.destaques{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-2);margin:var(--s-4) 0 0;padding-top:var(--s-2);border-top:1px solid var(--linha);max-width:36rem}
+.destaques dt{font-size:var(--fs-sm);color:var(--texto-suave)}
+.destaques dd{margin:0;font-weight:700;color:var(--ouro-claro);line-height:1.3}
+
 /* ============ 7. SERVIÇOS (bento) ============ */
 .servicos{background-color:var(--verde-800)}
 .card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2);padding:clamp(1.25rem,3vw,2rem);background:rgb(10 34 24 / .78);border:1px solid var(--linha);border-radius:.375rem}
@@ -164,6 +168,7 @@ section{padding-block:var(--s-sec);position:relative}
 /* ============ 8. PROJETOS ============ */
 .projetos-foto{margin:0;align-self:start}
 .projetos-foto img{width:100%;max-height:36rem;object-fit:cover;border-radius:.375rem}
+@media (max-width:47.99rem){.projetos-foto img{aspect-ratio:4/3;object-position:50% 55%}}
 .lista-proj{list-style:none;margin:0;padding:0;display:grid;gap:0 var(--calha)}
 .lista-proj li{display:flex;gap:var(--s-2);padding-block:var(--s-3);border-top:1px solid rgb(10 34 24 / .22)}
 .lista-proj .icone{width:2rem;height:2rem;color:var(--ouro-escuro)}
@@ -183,6 +188,13 @@ section{padding-block:var(--s-sec);position:relative}
 .pilares .icone{width:3rem;height:3rem;padding:.6rem;border:1px solid var(--ouro);border-radius:50%;color:var(--ouro-claro);margin-bottom:var(--s-2)}
 .pilares h3{font-size:var(--fs-lg)}
 .pilares p{margin:0;color:var(--texto-suave)}
+@media (max-width:47.99rem){
+  .pilares{gap:var(--s-3)}
+  .pilares li{display:grid;grid-template-columns:3rem 1fr;column-gap:var(--s-2);align-items:center}
+  .pilares .icone{grid-row:span 2;margin:0}
+  .pilares h3{margin:0 0 .25rem}
+  .pilares p{grid-column:2}
+}
 .foto-nivel{margin:0}
 .foto-nivel img{width:100%;border-radius:.375rem}
 @media (min-width:48rem){.pilares{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -228,6 +240,7 @@ section{padding-block:var(--s-sec);position:relative}
 .dif .icone{color:var(--ouro)}
 .foto-rtk{margin:0}
 .foto-rtk img{width:100%;height:100%;max-height:30rem;object-fit:cover;object-position:top;border-radius:.375rem}
+@media (max-width:47.99rem){.foto-rtk img{aspect-ratio:16/10;max-height:none;object-position:50% 12%}}
 .endereco{border:1px solid var(--ouro);border-radius:.375rem;padding:clamp(1.25rem,3vw,2rem);background:var(--verde-900)}
 .endereco address{font-style:normal;font-size:var(--fs-lg);margin-bottom:var(--s-3)}
 .mapa{margin-top:var(--s-3)}
@@ -277,7 +290,8 @@ footer p,footer address{color:var(--texto-suave);font-style:normal}
 .fecho,.copy{max-width:none}
 @media (min-width:48rem){footer .f-col{grid-column:span 4}footer .f-menor{grid-column:span 2}}
 @media (min-width:64.0625rem){footer{padding-bottom:var(--s-4)}footer .f-col{grid-column:span 4}footer .f-menor{grid-column:span 2}}
-.flutuante{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:40;box-shadow:0 .5rem 1.5rem rgb(0 0 0 / .45)}
+.flutuante{width:3.5rem;height:3.5rem;padding:0;border-radius:50%;position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:40;box-shadow:0 .5rem 1.5rem rgb(0 0 0 / .45)}
+.flutuante .icone{width:1.9rem;height:1.9rem}
 .flutuante[hidden]{display:none}
 @media (min-width:64.0625rem){.flutuante{display:none}}
 
@@ -352,6 +366,10 @@ footer p,footer address{color:var(--texto-suave);font-style:normal}
           </a>
           <a class="btn btn-linha" href="#servicos">Conhecer Serviços</a>
         </div>
+        <dl class="destaques">
+          <div><dt>Equipamento</dt><dd>RTK de alta precisão</dd></div>
+          <div><dt>Atendimento</dt><dd>DF e Entorno</dd></div>
+        </dl>
       </div>
     </div>
   </section>
@@ -641,7 +659,7 @@ footer p,footer address{color:var(--texto-suave);font-style:normal}
 </footer>
 
 <aside aria-label="Atalho de orçamento"><a class="btn btn-ouro flutuante" id="flutuante" data-zap="Olá, JD Topografia! Vim pelo site e quero um orçamento." href="https://wa.me/5561999836206" target="_blank" rel="noopener" hidden>
-  <svg class="icone" aria-hidden="true"><use href="#i-zap"/></svg>Orçamento<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span>
+  <svg class="icone" aria-hidden="true"><use href="#i-zap"/></svg><span class="sr-only">Orçamento pelo WhatsApp (abre em nova aba)</span>
 </a></aside>
 
 <script>
