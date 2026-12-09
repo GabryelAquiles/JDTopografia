@@ -223,15 +223,26 @@ section{padding-block:var(--s-sec);position:relative}
   .g-item{grid-column:span 3}
   .g-item.wide,.g-item.big{grid-column:span 6}
 }
-/* Visualizador ampliado */
-.lb{width:min(96vw,60rem);max-width:none;max-height:96dvh;padding:0;border:1px solid var(--ouro);border-radius:.375rem;background:var(--verde-900);color:var(--texto);overflow:hidden}
-.lb::backdrop{background:rgb(4 14 10 / .88)}
-.lb-corpo{display:grid;grid-template-rows:minmax(0,1fr) auto;max-height:96dvh}
-.lb img{width:100%;max-height:78dvh;object-fit:contain;background:#050f0a}
-.lb-barra{display:flex;align-items:center;gap:.5rem;padding:.6rem .75rem}
-.lb-barra p{flex:1;margin:0;font-size:var(--fs-sm);color:var(--texto-suave);max-width:none}
-.lb-barra button{min-width:2.75rem;min-height:2.75rem;padding:.4rem .9rem;border:1px solid var(--ouro);border-radius:.25rem;background:transparent;color:var(--ouro-claro);font:600 1rem var(--font-body);cursor:pointer}
-.lb-barra button:hover{background:rgb(212 175 55 / .14)}
+/* Visualizador ampliado: no celular ocupa a tela toda e a foto é a protagonista */
+.lb{width:min(96vw,64rem);max-width:none;height:min(94dvh,52rem);max-height:none;padding:0;border:1px solid var(--ouro);border-radius:.375rem;background:#050f0a;color:var(--texto);overflow:hidden}
+.lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.lb::backdrop{background:rgb(4 14 10 / .92)}
+.lb-topo{display:flex;align-items:center;justify-content:space-between;padding:.35rem .5rem .35rem 1rem}
+.lb-cont{font-size:var(--fs-sm);color:var(--texto-suave);font-variant-numeric:tabular-nums}
+.lb-x{width:2.75rem;height:2.75rem;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ouro-claro);cursor:pointer}
+.lb-x:hover{background:rgb(212 175 55 / .16)}
+.lb-x .icone{width:1.5rem;height:1.5rem}
+.lb-palco{position:relative;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;overflow:hidden}
+.lb-palco:active{cursor:grabbing}
+.lb-palco img{width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;will-change:transform}
+.lb-palco img.desliza{transition:transform .22s ease-out,opacity .22s}
+.lb-leg{margin:0;padding:.6rem 1rem .9rem;font-size:.8125rem;line-height:1.4;color:var(--texto-suave);text-align:center;max-width:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Setas só onde há mouse; no toque a navegação é deslizar o dedo */
+.lb-seta{position:absolute;top:50%;translate:0 -50%;z-index:1;width:2.75rem;height:2.75rem;display:none;place-items:center;border:1px solid var(--ouro);border-radius:50%;background:rgb(5 15 10 / .7);color:var(--ouro-claro);cursor:pointer}
+.lb-seta.ant{left:.75rem}.lb-seta.prox{right:.75rem}
+.lb-seta:hover{background:rgb(212 175 55 / .2)}
+@media (hover:hover) and (pointer:fine){.lb-seta{display:grid}}
+@media (max-width:47.99rem){.lb{width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}}
 
 /* ============ 10. DIFERENCIAIS E LOCALIZAÇÃO ============ */
 .local{background-color:var(--verde-800)}
@@ -463,7 +474,7 @@ footer p,footer address{color:var(--texto-suave);font-style:normal}
     <div class="grid">
       <div class="intro">
         <h2 id="t-obras">Obras e bastidores</h2>
-        <p>Do levantamento em campo ao projeto no computador e à execução da obra. Toque em uma foto para ampliar.</p>
+        <p>Do levantamento em campo ao projeto no computador e à execução da obra. Toque em uma foto para ampliar e deslize para ver as outras.</p>
       </div>
       <div class="galeria-wrap">
         <ul class="galeria">
@@ -614,15 +625,16 @@ footer p,footer address{color:var(--texto-suave);font-style:normal}
 </main>
 
 <dialog class="lb" id="lb" aria-label="Foto ampliada">
-  <div class="lb-corpo">
-    <img id="lb-img" alt="">
-    <div class="lb-barra">
-      <button type="button" id="lb-ant" aria-label="Foto anterior">&larr;</button>
-      <p id="lb-leg" aria-live="polite"></p>
-      <button type="button" id="lb-prox" aria-label="Próxima foto">&rarr;</button>
-      <button type="button" id="lb-fechar">Fechar</button>
-    </div>
+  <div class="lb-topo">
+    <span class="lb-cont" id="lb-cont" aria-hidden="true"></span>
+    <button type="button" class="lb-x" id="lb-fechar" aria-label="Fechar foto"><svg class="icone" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
+  <div class="lb-palco" id="lb-palco">
+    <button type="button" class="lb-seta ant" id="lb-ant" aria-label="Foto anterior"><svg class="icone" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <img id="lb-img" alt="">
+    <button type="button" class="lb-seta prox" id="lb-prox" aria-label="Próxima foto"><svg class="icone" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <p class="lb-leg" id="lb-leg" aria-live="polite"></p>
 </dialog>
 
 <footer>
@@ -722,24 +734,70 @@ footer p,footer address{color:var(--texto-suave);font-style:normal}
     f.focus();
   });
 
-  /* ---------- Galeria: visualizador ampliado ---------- */
-  const lb = $('#lb'), fotos = $$('.g-btn img');
+  /* ---------- Galeria: visualizador ampliado (deslizar para trocar de foto) ---------- */
+  const lb = $('#lb'), fotos = $$('.g-btn img'), palco = $('#lb-palco'), img = $('#lb-img');
+  const semMovimento = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let atual = 0;
   const mostrar = n => {
     atual = (n + fotos.length) % fotos.length;
-    $('#lb-img').src = fotos[atual].src;
-    $('#lb-img').alt = fotos[atual].alt;
-    $('#lb-leg').textContent = `${fotos[atual].alt} (${atual + 1} de ${fotos.length})`;
+    img.src = fotos[atual].src;
+    img.alt = fotos[atual].alt;
+    $('#lb-leg').textContent = fotos[atual].alt;
+    $('#lb-cont').textContent = `${atual + 1} / ${fotos.length}`;
   };
-  $$('.g-btn').forEach((b, n) => b.addEventListener('click', () => { mostrar(n); lb.showModal(); }));
-  $('#lb-ant').addEventListener('click', () => mostrar(atual - 1));
-  $('#lb-prox').addEventListener('click', () => mostrar(atual + 1));
+  /* Troca com deslize: a foto atual sai para o lado e a nova entra do lado oposto */
+  const trocar = dir => {
+    if (semMovimento) { mostrar(atual + dir); return; }
+    const largura = palco.clientWidth;
+    img.classList.add('desliza');
+    img.style.transform = `translateX(${-dir * largura}px)`; img.style.opacity = '0';
+    setTimeout(() => {
+      img.classList.remove('desliza');
+      mostrar(atual + dir);
+      img.style.transform = `translateX(${dir * largura}px)`;
+      void img.offsetWidth;
+      img.classList.add('desliza');
+      img.style.transform = ''; img.style.opacity = '';
+    }, 200);
+  };
+  $$('.g-btn').forEach((b, n) => b.addEventListener('click', () => {
+    mostrar(n); img.style.transform = img.style.opacity = ''; lb.showModal();
+  }));
+  $('#lb-ant').addEventListener('click', () => trocar(-1));
+  $('#lb-prox').addEventListener('click', () => trocar(1));
   $('#lb-fechar').addEventListener('click', () => lb.close());
-  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });   // clique fora fecha
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
   lb.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') mostrar(atual - 1);
-    if (e.key === 'ArrowRight') mostrar(atual + 1);
+    if (e.key === 'ArrowLeft') trocar(-1);
+    if (e.key === 'ArrowRight') trocar(1);
   });
+
+  /* Gesto: arrastar para os lados troca a foto; arrastar para baixo fecha */
+  let x0 = 0, y0 = 0, dx = 0, dy = 0, arrastando = false;
+  palco.addEventListener('pointerdown', e => {
+    if (e.target.closest('.lb-seta')) return;
+    arrastando = true; x0 = e.clientX; y0 = e.clientY; dx = dy = 0;
+    img.classList.remove('desliza'); palco.setPointerCapture(e.pointerId);
+  });
+  palco.addEventListener('pointermove', e => {
+    if (!arrastando) return;
+    dx = e.clientX - x0; dy = e.clientY - y0;
+    img.style.transform = Math.abs(dx) >= Math.abs(dy) ? `translateX(${dx}px)` : `translateY(${Math.max(dy, 0)}px)`;
+  });
+  const soltar = () => {
+    if (!arrastando) return;
+    arrastando = false;
+    img.classList.add('desliza');
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      img.style.transform = ''; trocar(dx < 0 ? 1 : -1);
+    } else if (dy > 110 && dy > Math.abs(dx)) {
+      img.style.transform = ''; lb.close();
+    } else {
+      img.style.transform = '';
+    }
+  };
+  palco.addEventListener('pointerup', soltar);
+  palco.addEventListener('pointercancel', soltar);
 
   /* ---------- Formulário inteligente ---------- */
   const form = $('#orcamento'), status = $('#status');
